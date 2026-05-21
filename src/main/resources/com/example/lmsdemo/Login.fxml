@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.lmsdemo.LoginController" styleClass="root-pane">
+    <center>
+        <VBox alignment="CENTER" spacing="18.0" BorderPane.alignment="CENTER" styleClass="card" >
+            <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+            <Label text="📚 Library Management System" styleClass="title"/>
+            <Label text="COMSATS University Islamabad - (Lahore Campus)" styleClass="subtitle"/>
+
+            <TextField fx:id="usernameField" promptText="User ID (wasiq | faiqa | admin)" styleClass="input"/>
+            <PasswordField fx:id="passwordField" promptText="Password" styleClass="input"/>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Login" onAction="#handleLogin" styleClass="btn-primary" fx:id="loginButton"/>
+                <Button text="Clear" onAction="#handleClear" styleClass="btn-ghost"/>
+            </HBox>
+
+            <Label text="Students: wasiq, faiqa (pass:123)
+            •  Librarian: admin (pass:admin123)" styleClass="hint"/>
+        </VBox>
+    </center>
+</BorderPane>

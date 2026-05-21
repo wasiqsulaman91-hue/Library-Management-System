@@ -1,0 +1,104 @@
+.root-pane {
+    -fx-background-color: linear-gradient(#0f1720 0%, #0b0f14 100%);
+    -fx-font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+
+.card {
+    -fx-background-color: #0e1114;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 15, 0.2, 0, 8);
+    -fx-padding: 20;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+
+.topbar {
+    -fx-background-color: linear-gradient(#111318, #0b0f14);
+    -fx-padding: 8 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 8, 0.1, 0, 3);
+}
+
+
+.title {
+    -fx-text-fill: #E6EEF3;
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+}
+.title-sm {
+    -fx-text-fill: #E6EEF3;
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+}
+.subtitle {
+    -fx-text-fill: #9FB4C8;
+    -fx-font-size: 12px;
+}
+.section-title {
+    -fx-text-fill: #CDE6F5;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+
+.text-field, .password-field, .input {
+    -fx-background-color: #0b1114;
+    -fx-text-fill: #e6eef3;
+    -fx-border-color: #20313a;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10 12;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-padding: 8 14;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-weight: 600;
+}
+.btn-primary {
+    -fx-background-color: #2b9ed8;
+    -fx-text-fill: white;
+}
+.btn-secondary {
+    -fx-background-color: #3a4450;
+    -fx-text-fill: #e6eef3;
+}
+.btn-danger {
+    -fx-background-color: #ff5c5c;
+    -fx-text-fill: white;
+}
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: #9fb4c8;
+}
+
+
+.table-view {
+    -fx-background-color: #091018;
+    -fx-control-inner-background: #071018;
+    -fx-table-cell-border-color: transparent;
+    -fx-table-header-border-color: transparent;
+    -fx-text-fill: #e6eef3;
+}
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(#071318, #0b1418);
+}
+.table-view .column-header, .table-view .column-header .label {
+    -fx-text-fill: #9fb4c8;
+    -fx-font-weight: 700;
+}
+
+
+.list-view {
+    -fx-background-color: #071018;
+    -fx-control-inner-background: #071018;
+    -fx-text-fill: #e6eef3;
+}
+
+
+.hint {
+    -fx-text-fill: #9fb4c8;
+    -fx-font-size: 11px;
+}

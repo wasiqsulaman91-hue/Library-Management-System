@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.lmsdemo.LibrarianController"
+            style="-fx-background-color: linear-gradient(to bottom right, #1e3c72, #2a5298);">
+
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT"
+              style="-fx-padding: 15; -fx-background-color: rgba(255,255,255,0.15);">
+
+            <Label text="📘 Admin Dashboard"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+
+            <StackPane>
+                <Button fx:id="bellButton" text="🔔"
+                        style="-fx-background-color: transparent; -fx-font-size: 24; -fx-cursor: hand;"/>
+                <Label fx:id="requestCountLabel" text="0"
+                       style="-fx-background-color: #e63946; -fx-text-fill: white;
+                              -fx-padding: 2 6; -fx-background-radius: 10;
+                              -fx-font-size: 12; -fx-font-weight: bold;"
+                       visible="false"
+                       StackPane.alignment="TOP_RIGHT"
+                       translateX="-6" translateY="-6"/>
+            </StackPane>
+
+            <Button fx:id="logoutButton" text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #ff4d4d;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;
+                           -fx-background-radius: 15;
+                           -fx-padding: 8 20;
+                           -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background: transparent;">
+            <VBox spacing="25" alignment="TOP_CENTER">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+
+                <VBox spacing="15" prefWidth="850"
+                      style="-fx-background-color: white;
+                             -fx-padding: 20;
+                             -fx-background-radius: 20;
+                             -fx-effect: dropshadow(gaussian, black, 10, 0, 0, 3);">
+
+                    <Label text="➕ Add New Book"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+                    <GridPane hgap="15" vgap="12">
+
+
+                        <Label text="Book ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="txtBookId" promptText="Auto-generated if left empty"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250"/>
+                        <Label text="Optional (Leave empty for auto-generated ID)"
+                               GridPane.columnIndex="2" GridPane.rowIndex="0" style="-fx-text-fill: gray;"/>
+
+
+                        <Label text="Title:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextField fx:id="txtTitle" promptText="Enter book title"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250"/>
+                        <Label text="Required" GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-text-fill: red;"/>
+
+
+                        <Label text="Author:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <TextField fx:id="txtAuthor" promptText="Enter author's name"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250"/>
+                        <Label text="Required" GridPane.columnIndex="2" GridPane.rowIndex="2" style="-fx-text-fill: red;"/>
+
+
+                        <Label text="Copies:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <TextField fx:id="txtCopies" promptText="Enter number of copies"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="250"/>
+                        <Label text="Must be a positive number" GridPane.columnIndex="2" GridPane.rowIndex="3" style="-fx-text-fill: gray;"/>
+
+                    </GridPane>
+
+                    <Button text="Add Book" onAction="#handleAddBook"
+                            style="-fx-background-color: #4CAF50;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 14px;
+                                   -fx-background-radius: 20;
+                                   -fx-padding: 10 30;
+                                   -fx-cursor: hand;"/>
+                </VBox>
+
+
+                <VBox fx:id="requestsContainer" visible="false" managed="false"
+                      spacing="15" prefWidth="850"
+                      style="-fx-background-color: white;
+                             -fx-padding: 20;
+                             -fx-background-radius: 20;
+                             -fx-effect: dropshadow(gaussian, black, 10, 0, 0, 3);">
+
+                    <Label text="📋 Borrow Requests"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+                    <TableView fx:id="requestsTable" prefHeight="200"
+                               style="-fx-background-radius: 15; -fx-border-radius: 15;">
+                        <columns>
+                            <TableColumn fx:id="colReqStudent" text="Student ID" prefWidth="150"/>
+                            <TableColumn fx:id="colReqBook" text="Book ID" prefWidth="150"/>
+                            <TableColumn fx:id="colReqStatus" text="Status" prefWidth="150"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="10">
+                        <Button text="✓ Approve Request" onAction="#handleApproveRequest"
+                                style="-fx-background-color: #4CAF50;
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 14px;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 10 20;
+                                       -fx-cursor: hand;"/>
+                        <Button text="✗ Reject Request" onAction="#handleRejectRequest"
+                                style="-fx-background-color: #ff4d4d;
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 14px;
+                                       -fx-background-radius: 20;
+                                       -fx-padding: 10 20;
+                                       -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+
+
+                <VBox spacing="15" prefWidth="850"
+                      style="-fx-background-color: white;
+                             -fx-padding: 20;
+                             -fx-background-radius: 20;
+                             -fx-effect: dropshadow(gaussian, black, 10, 0, 0, 3);">
+
+                    <Label text="📚 All Books in Library"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+                    <TableView fx:id="booksTable" prefHeight="250"
+                               style="-fx-background-radius: 15; -fx-border-radius: 15;">
+                        <columns>
+                            <TableColumn fx:id="colBookId2" text="Book ID" prefWidth="120"/>
+                            <TableColumn fx:id="colTitle2" text="Title" prefWidth="300"/>
+                            <TableColumn fx:id="colAuthor2" text="Author" prefWidth="250"/>
+                            <TableColumn fx:id="colCopies2" text="Available Copies" prefWidth="150"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
